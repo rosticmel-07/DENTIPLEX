@@ -1,0 +1,144 @@
+/* ═════════ Dentiplex: внутрішні сторінки ═════════ */
+.pg { min-height: 60vh; }
+
+/* Шапка сторінки */
+.pg-hero { position: relative; overflow: hidden; padding-top: 96px; padding-bottom: 56px; color: var(--on-dark); background: radial-gradient(110% 60% at 90% 10%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 60%), var(--dark); }
+.pg-hero .kicker { position: relative; }
+.pg-hero__h1 { position: relative; font-family: var(--fd); font-weight: 600; font-size: clamp(36px, 10vw, 88px); line-height: 1.02; letter-spacing: -0.035em; max-width: 14ch; }
+.pg-hero__h1 em { color: var(--accent); }
+.pg-hero__lead { position: relative; margin-top: 20px; max-width: 560px; font-size: 17px; color: color-mix(in srgb, var(--on-dark) 78%, transparent); }
+
+/* Відгуки */
+.dx-rev { background: var(--light); }
+.dx-rev__rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--pad)); padding: 4px var(--pad) 12px; scrollbar-width: none; }
+.dx-rev__rail::-webkit-scrollbar { display: none; }
+.dx-quote-card { flex: none; width: 84%; max-width: 400px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 14px; padding: 22px 20px; border-radius: 24px; background: #fff; box-shadow: 0 20px 40px -32px rgba(0, 0, 0, 0.4); }
+.dx-quote-card p { font-size: 16px; line-height: 1.55; flex: 1; }
+.dx-quote-card p::before { content: "“"; display: block; font-family: var(--fd); font-size: 56px; line-height: 0.6; color: var(--accent); margin-bottom: 6px; }
+.dx-quote-card footer { display: grid; gap: 2px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.dx-quote-card footer a { font-size: 13px; color: #a87300; font-weight: 700; }
+
+/* Приміщення */
+.dx-prem { background: var(--dark); color: var(--on-dark); }
+.dx-prem .sec-head p { color: color-mix(in srgb, var(--on-dark) 65%, transparent); }
+.dx-prem__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dx-prem__ph { border-radius: 18px; overflow: hidden; aspect-ratio: 1; background: var(--dark2); }
+.dx-prem__ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.dx-prem__ph:hover img { transform: scale(1.04); }
+.dx-prem__ph--0 { grid-column: span 2; aspect-ratio: 16 / 10; }
+.dx-prem--compact .dx-prem__ph--3 { display: none; }
+.dx-prem--compact .dx-prem__grid { grid-template-columns: 1fr 1fr; }
+.dx-prem__more { margin-top: 18px; }
+.dx-light { position: fixed; inset: 0; z-index: 130; background: rgba(0, 0, 0, 0.88); display: grid; place-items: center; padding: 16px; }
+.dx-light img { max-width: 100%; max-height: 86vh; border-radius: 16px; }
+.dx-video { width: min(960px, 100%); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
+.dx-video iframe { width: 100%; height: 100%; border: 0; }
+
+/* Картки лікарів */
+.dx-docs { background: var(--light); }
+.dx-docs__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dx-doc { display: grid; border-radius: 22px; overflow: hidden; background: #fff; height: 100%; box-shadow: 0 20px 40px -34px rgba(0, 0, 0, 0.5); transition: transform 0.4s var(--ease); }
+.dx-doc:hover { transform: translateY(-4px); }
+.dx-doc__ph { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--light2); }
+.dx-doc__ph img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
+.dx-doc__ph i { position: absolute; top: 10px; left: 10px; font-style: normal; font-size: 10.5px; font-weight: 800; padding: 5px 9px; border-radius: 99px; background: var(--accent); color: var(--on-accent); }
+.dx-doc__txt { display: grid; gap: 3px; padding: 14px 14px 16px; align-content: start; }
+.dx-doc__txt b { font-size: 15px; line-height: 1.2; }
+.dx-doc__txt small { color: var(--muted); font-size: 13px; }
+.dx-doc__meta { display: grid; gap: 4px; margin-top: 8px; font-size: 12px; }
+.dx-doc__meta em { font-style: normal; font-weight: 800; color: #a87300; }
+.dx-doc__meta span { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.dx-doc__meta i, .dx-dh__facts .is-free i { width: 7px; height: 7px; border-radius: 50%; background: #2fbf71; box-shadow: 0 0 0 3px color-mix(in srgb, #2fbf71 25%, transparent); display: inline-block; }
+
+/* Сторінка лікаря */
+.dx-dh { position: relative; overflow: hidden; padding-top: 96px; color: var(--on-dark); background: radial-gradient(90% 60% at 100% 0%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 60%), var(--dark); }
+.dx-dh__grid { position: relative; display: grid; gap: 26px; }
+.dx-dh__ph { max-width: 460px; border-radius: 28px; overflow: hidden; background: #fff; aspect-ratio: 4 / 4.4; }
+.dx-dh__ph img { width: 100%; height: 100%; object-fit: cover; object-position: center 10%; }
+.dx-dh__h1 { font-family: var(--fd); font-weight: 600; font-size: clamp(38px, 11vw, 84px); line-height: 1; letter-spacing: -0.035em; }
+.dx-dh__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 22px 0; }
+.dx-dh__facts > div { padding: 14px; border-radius: 18px; background: color-mix(in srgb, var(--on-dark) 7%, transparent); display: grid; gap: 2px; }
+.dx-dh__facts b { font-family: var(--fd); font-size: 30px; font-weight: 600; color: var(--accent); line-height: 1; display: flex; align-items: center; gap: 8px; }
+.dx-dh__facts span { font-size: 13px; color: color-mix(in srgb, var(--on-dark) 70%, transparent); }
+.dx-dh__facts .is-free { grid-column: span 2; }
+.dx-dh__facts .is-free b { font-size: 22px; color: var(--on-dark); }
+.dx-dh__ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.dx-dq { background: var(--dark); color: var(--on-dark); padding-top: 20px; }
+.dx-dq blockquote { font-family: var(--fd); font-size: clamp(24px, 6.4vw, 44px); line-height: 1.2; letter-spacing: -0.02em; max-width: 900px; }
+.dx-dq footer { margin-top: 14px; font-family: var(--fb); font-size: 15px; color: var(--accent); }
+.dx-dabout { background: var(--light); }
+.dx-skills { display: flex; flex-wrap: wrap; gap: 8px; }
+.dx-skills span { padding: 10px 14px; border-radius: 99px; background: #fff; border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+.dx-dsvc { display: grid; gap: 8px; margin-top: 28px; }
+.dx-dsvc__item { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 16px 18px; border-radius: 16px; background: var(--dark); color: var(--on-dark); }
+.dx-dsvc__item b { color: var(--accent); font-size: 14px; white-space: nowrap; }
+.dx-dworks { background: var(--dark2); color: var(--on-dark); }
+.dx-dworks__rail { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 8px; scrollbar-width: none; }
+.dx-dworks__rail::-webkit-scrollbar { display: none; }
+.dx-dworks__rail img { flex: none; width: 78%; max-width: 380px; border-radius: 18px; scroll-snap-align: start; }
+.dx-edu { background: var(--light2); }
+.dx-tree--edu b { font-size: 18px; }
+.dx-certs { display: flex; gap: 10px; overflow-x: auto; margin-top: 8px; scrollbar-width: none; }
+.dx-certs button { flex: none; width: 150px; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.5); }
+.dx-certs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* Про нас */
+.dx-about { display: grid; gap: 32px; background: var(--light); }
+.dx-about__ph { width: 100%; border-radius: 28px; aspect-ratio: 4 / 3.3; object-fit: cover; }
+.dx-tree a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.dx-values { background: var(--dark2); color: var(--on-dark); }
+.dx-values__grid { display: grid; gap: 10px; }
+.dx-value { padding: 20px; border-radius: 20px; background: color-mix(in srgb, var(--on-dark) 6%, transparent); }
+.dx-value span { font-size: 12px; font-weight: 800; color: var(--accent); }
+.dx-value h3 { font-family: var(--fd); font-size: 22px; font-weight: 600; margin: 6px 0; }
+.dx-value p { color: color-mix(in srgb, var(--on-dark) 70%, transparent); }
+
+/* Контакти */
+.dx-contacts { display: grid; gap: 18px; background: var(--light); }
+.dx-contacts__list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dx-ci { display: grid; gap: 4px; padding: 16px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+.dx-ci small { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 800; }
+.dx-ci b { font-size: 15px; word-break: break-word; }
+.dx-map { position: relative; border-radius: 24px; overflow: hidden; min-height: 320px; background: var(--light2); }
+.dx-map iframe { width: 100%; height: 100%; min-height: 320px; border: 0; display: block; filter: grayscale(0.4); }
+.dx-map .btn { position: absolute; left: 14px; bottom: 14px; }
+
+/* Ціни */
+.dx-prices { background: var(--light); display: grid; gap: 14px; }
+.dx-pg { background: #fff; border-radius: 22px; padding: 20px 18px 14px; }
+.dx-pg h2 { font-family: var(--fd); font-size: 24px; font-weight: 600; margin-bottom: 6px; }
+.dx-pg .prow:first-of-type { border-top: 0; }
+
+/* Команда на головній: ім'я веде на профіль */
+.tcard__name { display: grid; gap: 2px; }
+.tcard__name span { font-size: 12px; font-weight: 800; color: var(--accent); }
+
+@media (min-width: 900px) {
+  .pg-hero { padding-top: 150px; padding-bottom: 80px; }
+  .dx-quote-card { width: 380px; }
+  .dx-prem__grid { grid-template-columns: repeat(4, 1fr); }
+  .dx-prem__ph--0 { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .dx-prem--compact .dx-prem__ph--3 { display: block; }
+  .dx-docs__grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .dx-dh { padding-top: 140px; }
+  .dx-dh__grid { grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: center; }
+  .dx-dabout { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+  .dx-dabout .dx-dsvc { grid-column: 2; margin-top: 0; }
+  .dx-dworks__rail img { width: 360px; }
+  .dx-about { grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+  .dx-values__grid { grid-template-columns: repeat(5, 1fr); }
+  .dx-contacts { grid-template-columns: 1fr 1.2fr; gap: 30px; align-items: stretch; }
+  .dx-prices { grid-template-columns: 1fr 1fr; align-items: start; }
+  .dx-prices .plist__note { grid-column: span 2; }
+  .foot__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* FAQ послуги */
+.dx-faq { background: var(--light2); }
+.dx-faq__list { display: grid; gap: 8px; max-width: 820px; }
+.dx-faq details { background: #fff; border-radius: 18px; padding: 0 18px; }
+.dx-faq summary { list-style: none; cursor: pointer; padding: 18px 28px 18px 0; font-weight: 700; position: relative; }
+.dx-faq summary::-webkit-details-marker { display: none; }
+.dx-faq summary::after { content: "+"; position: absolute; right: 0; top: 14px; font-size: 24px; color: #a87300; transition: transform 0.3s var(--ease); }
+.dx-faq details[open] summary::after { transform: rotate(45deg); }
+.dx-faq details p { padding: 0 0 18px; color: var(--muted); }
